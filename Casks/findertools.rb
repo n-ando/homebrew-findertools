@@ -7,12 +7,12 @@
 # インストール先: /Applications/FinderTools/ (14 アプリをまとめて配置)
 #
 cask "findertools" do
-  version "1.0.0"
-  sha256 "e9191f796ddb1c38ab3f4c49a90f9adb368fc45ab9064dfac80459400a4a5e34"
+  version "1.1.0"
+  sha256 "19c06daeb4eb16b69ec51f761b67f6f62c542070e14e26fd9814bef76ad9a53e"
   
   url "https://github.com/n-ando/FinderTools/releases/download/v#{version}/FinderTools-v#{version}.dmg"
   name "FinderTools"
-  desc "Finder toolbar utility apps (New Text/MD/Terminal/VS Code, ZIP, PDF, symlink)"
+  desc "Finder toolbar utility apps (New Text/MD/Terminal/VS Code, ZIP, PDF, media compression)"
   homepage "https://github.com/n-ando/FinderTools"
 
   livecheck do
@@ -22,6 +22,7 @@ cask "findertools" do
 
   # FinderZIP: python3, 7zz / AnyToPDF: pandoc, LuaLaTeX, Word, PowerPoint
   # Shlink: ffmpeg, gs, magick / NewVSCode: code
+  depends_on macos: :sonoma
   depends_on formula: ["ffmpeg", "ghostscript", "imagemagick", "pandoc", "python3", "sevenzip"]
   depends_on cask: ["mactex", "microsoft-powerpoint", "microsoft-word", "visual-studio-code"]
 

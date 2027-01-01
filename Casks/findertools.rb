@@ -20,6 +20,11 @@ cask "findertools" do
     strategy :github_latest
   end
 
+  # FinderZIP: python3, 7zz / AnyToPDF: pandoc, LuaLaTeX, Word, PowerPoint
+  # Shlink: ffmpeg, gs, magick / NewVSCode: code
+  depends_on formula: ["ffmpeg", "ghostscript", "imagemagick", "pandoc", "python3", "sevenzip"]
+  depends_on cask: ["mactex", "microsoft-powerpoint", "microsoft-word", "visual-studio-code"]
+
   # target を "FinderTools/<app名>" とすることで appdir (通常 /Applications)
   # 直下ではなく /Applications/FinderTools/ 以下に配置する
   app "Light Theme/AnyToPDF_light.app",    target: "FinderTools/AnyToPDF_light.app"
@@ -59,6 +64,9 @@ cask "findertools" do
       Dark  テーマ: /Applications/FinderTools_dark/
     各アプリを Cmd を押しながら Finder のツールバーへドラッグ&ドロップして
     登録してください。
+
+    Word と PowerPoint の利用には別途ライセンスと初期設定が必要です。
+    MacTeX のインストール後はターミナルを開き直してください。
 
     注意: この cask はインストール時に quarantine 属性を自動的に除去します
     (未公証アプリのため Gatekeeper の初回警告を回避する目的です)。

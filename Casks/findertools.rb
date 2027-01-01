@@ -20,11 +20,11 @@ cask "findertools" do
     strategy :github_latest
   end
 
-  # FinderZIP: python3, 7zz / AnyToPDF: pandoc, LuaLaTeX, Word, PowerPoint
+  # FinderZIP: python3, 7zz / AnyToPDF: pandoc, LuaLaTeX
   # Shlink: ffmpeg, gs, magick / NewVSCode: code
   depends_on macos: :sonoma
   depends_on formula: ["ffmpeg", "ghostscript", "imagemagick", "pandoc", "python3", "sevenzip"]
-  depends_on cask: ["mactex", "microsoft-powerpoint", "microsoft-word", "visual-studio-code"]
+  depends_on cask: ["mactex", "visual-studio-code"]
 
   # target を "FinderTools/<app名>" とすることで appdir (通常 /Applications)
   # 直下ではなく /Applications/FinderTools/ 以下に配置する
@@ -66,7 +66,8 @@ cask "findertools" do
     各アプリを Cmd を押しながら Finder のツールバーへドラッグ&ドロップして
     登録してください。
 
-    Word と PowerPoint の利用には別途ライセンスと初期設定が必要です。
+    Microsoft Office は自動インストールされません。
+    AnyToPDF で Word・PowerPoint ファイルを PDF に変換する場合は、対応するアプリを別途ご用意ください。
     MacTeX のインストール後はターミナルを開き直してください。
 
     注意: この cask はインストール時に quarantine 属性を自動的に除去します
